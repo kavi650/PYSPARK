@@ -1,0 +1,30 @@
+import findspark
+findspark.init()
+
+from pyspark.sql import SparkSession
+
+# Step 1: Create SparkSession
+spark = SparkSession.builder.appName("JSONInlineView").getOrCreate()
+
+# Step 2: Sample data
+data = [
+    (1, "Apple"),
+    (2, "Banana"),
+    (3, "Grapes")
+]
+
+columns = ["id", "fruit"]
+
+# Step 3: Create DataFrame
+df = spark.createDataFrame(data, columns)
+
+# Step 4: Show JSON output
+for row in df.toJSON().collect():
+    print(row)
+
+# Step 5: Convert to Python dictionaries
+dict_result = [row.asDict() for row in df.collect()]
+
+print(dict_result)
+
+spark.stop()

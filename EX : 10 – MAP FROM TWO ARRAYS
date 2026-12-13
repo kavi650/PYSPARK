@@ -1,0 +1,31 @@
+import findspark
+findspark.init()
+
+from pyspark.sql import SparkSession
+from pyspark.sql.functions import map_from_arrays
+
+# Step 1: Create SparkSession
+spark = SparkSession.builder.appName("MapFromArraysExample").getOrCreate()
+
+# Step 2: Create a DataFrame with two arrays
+df = spark.createDataFrame(
+    [
+        (
+            1,
+            ["Apple", "Banana", "Grapes"],
+            ["Red", "Yellow", "Green"]
+        )
+    ],
+    ["ID", "Fruits", "Colors"]
+)
+
+# Step 3: Create a map (Fruit -> Color)
+df = df.withColumn(
+    "FruitColorMap",
+    map_from_arrays("Fruits", "Colors")
+)
+
+# Step 4: Show results
+df.show(truncate=False)
+
+spark.stop()
